@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>APEX MOTORSPORT — Автосервис: ТО, диагностика и ремонт</title>
+  <meta name="description" content="Автосервис и детейлинг для легковых и спортивных автомобилей. Бесплатная компьютерная диагностика при записи онлайн, фиксированная смета и гарантия на работы." />
+  <meta name="keywords" content="автосервис, ремонт авто, плановое ТО, диагностика автомобиля, детейлинг" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="APEX MOTORSPORT — Автосервис" />
+  <meta property="og:description" content="Онлайн-запись на ТО, диагностику и ремонт с бесплатной компьютерной проверкой при визите." />
+  <meta property="og:type" content="website" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "AutoRepair",
+      "name": "APEX MOTORSPORT",
+      "description": "Автосервис для планового обслуживания, диагностики и ремонта автомобилей"
+    }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#09090B',
+            surface: '#121215'
+          },
+          fontFamily: {
+            display: ['Unbounded', 'sans-serif'],
+            sans: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.min.js"></script>
+  <style>
+    body {
+      background-color: #09090B;
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+    }
+    .font-display {
+      font-family: 'Unbounded', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .card-dark {
+      background-color: #121215;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card-dark:hover {
+      border-color: rgba(59, 130, 246, 0.5);
+    }
+    .btn-blue {
+      background-color: #2563EB;
+      color: #FFFFFF;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-blue:hover {
+      background-color: #1D4ED8;
+      box-shadow: 0 0 20px rgba(37, 99, 235, 0.35);
+    }
+    .btn-gray {
+      background-color: #27272A;
+      color: #F4F4F5;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-gray:hover {
+      background-color: #3F3F46;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- Шапка -->
+  <header class="sticky top-0 z-40 border-b border-white/10 bg-[#09090B]/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#" class="flex items-center gap-2.5">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600/20 text-blue-400">
+          <i data-lucide="gauge" class="h-5 w-5"></i>
+        </span>
+        <span id="brand-name-header" class="font-display text-sm font-bold tracking-wider text-white sm:text-base">APEX MOTORSPORT</span>
+      </a>
+
+      <nav class="hidden items-center gap-6 text-sm font-medium text-zinc-300 md:flex">
+        <a href="#services" class="transition hover:text-white">Услуги</a>
+        <a href="#contacts" class="transition hover:text-white">Контакты</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button id="open-admin-btn" type="button" class="btn-gray inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold">
+          <i data-lucide="shield" class="h-3.5 w-3.5 text-blue-400"></i>
+          Админ-панель
+          <span id="orders-badge" class="tabular-nums rounded-full bg-zinc-700 px-1.5 py-0.5 text-[10px] font-bold text-white">0</span>
+        </button>
+        <button id="header-book-btn" type="button" class="btn-blue rounded-lg px-4 py-2 text-xs font-semibold sm:text-sm">
+          Записаться
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="relative overflow-hidden border-b border-white/10">
+      <div class="relative min-h-[520px] w-full">
+        <img
+          src="https://cdn.displate.com/artwork/270x380/2026-02-04/12bc7d20-f33d-4835-b7e6-a7f1bdfe5b14.jpg"
+          alt="Тёмный спортивный седан ночью под дождём"
+          class="h-full min-h-[520px] w-full scale-95 object-cover object-center opacity-55 transition duration-500"
+        />
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09090B] via-[#09090B]/80 to-[#09090B]/35"></div>
+        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-[#09090B]/65"></div>
+
+        <div class="relative z-10 mx-auto flex min-h-[520px] max-w-6xl flex-col justify-center px-4 py-12 sm:px-6">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 rounded-full border border-blue-500/35 bg-blue-600/15 px-3.5 py-1 text-xs font-semibold text-blue-300">
+              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+              Спецпредложение: бесплатная компьютерная диагностика при записи
+            </div>
+
+            <h1 class="font-display mt-4 text-3xl font-extrabold leading-tight text-white sm:text-5xl">
+              Автосервис без переплат и лишних работ
+            </h1>
+
+            <p class="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
+              Согласуем смету до начала ремонта, отправляем фотоотчёт по этапам и даём гарантию на выполненные работы. Запишитесь на удобный день и час в один клик.
+            </p>
+
+            <div class="mt-6 flex flex-wrap gap-3">
+              <button id="hero-book-btn" type="button" class="btn-blue inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold">
+                Записаться на приём
+                <i data-lucide="calendar-plus" class="h-4 w-4"></i>
+              </button>
+              <a href="#services" class="btn-gray inline-flex items-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold">
+                Смотреть услуги
+              </a>
+            </div>
+
+            <div class="mt-8 grid grid-cols-3 gap-3 text-left">
+              <div class="card-dark rounded-xl p-3">
+                <div class="tabular-nums text-sm font-bold text-white">0 ₽ диагностика</div>
+                <div class="mt-0.5 text-xs text-zinc-400">При записи онлайн</div>
+              </div>
+              <div class="card-dark rounded-xl p-3">
+                <div class="tabular-nums text-sm font-bold text-white">Смета до старта</div>
+                <div class="mt-0.5 text-xs text-zinc-400">Без скрытых доплат</div>
+              </div>
+              <div class="card-dark rounded-xl p-3">
+                <div class="tabular-nums text-sm font-bold text-white">Гарантия качества</div>
+                <div class="mt-0.5 text-xs text-zinc-400">На работу и запчасти</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Услуги и цены -->
+    <section id="services" class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Услуги и цены</h2>
+          <p class="mt-1.5 text-sm text-zinc-400">Нажмите «Выбрать услугу», чтобы открыть окно записи с выбранной позицией.</p>
+        </div>
+        <span id="db-status" class="tabular-nums text-xs font-medium text-blue-400">Хранилище: готово</span>
+      </div>
+
+      <div id="service-tabs" class="mt-6 flex flex-wrap gap-2"></div>
+      <div id="services-grid" class="mt-6 grid gap-4 md:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <!-- Компактный футер -->
+  <footer id="contacts" class="border-t border-white/10 bg-[#0d0d10] py-10">
+    <div class="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 text-xs text-zinc-400 sm:flex-row sm:items-center sm:px-6">
+      <div>
+        <span id="brand-name-footer" class="font-display font-bold text-white">APEX MOTORSPORT</span> •
+        <span id="footer-address">Ваш адрес</span> •
+        <span id="footer-schedule">Ваш график работы</span>
+      </div>
+      <div class="tabular-nums flex items-center gap-4">
+        <span id="footer-phone" class="font-semibold text-white">Ваш телефон</span>
+        <span>© 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Модальное окно онлайн-записи -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md">
+    <div class="card-dark flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 px-6 py-4">
+        <div>
+          <h3 class="font-display text-base font-bold text-white sm:text-lg">Онлайн-запись</h3>
+          <p class="text-xs text-zinc-400">Выберите услугу, ваш номер авто, описание проблемы, день и час</p>
+        </div>
+        <button id="close-booking-btn" type="button" class="btn-gray rounded-lg p-2 text-zinc-300">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <form id="booking-form" class="space-y-4 overflow-y-auto p-6">
+        <div>
+          <label for="service-select" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            Выбор услуги
+          </label>
+          <select
+            id="service-select"
+            class="w-full rounded-xl border border-white/10 bg-[#09090B] px-4 py-3 text-sm text-white outline-none focus:border-blue-500"
+          ></select>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="car-model" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              Ваш автомобиль
+            </label>
+            <input
+              id="car-model"
+              type="text"
+              required
+              placeholder="Ваш автомобиль"
+              class="w-full rounded-xl border border-white/10 bg-[#09090B] px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+            />
+          </div>
+
+          <div>
+            <label for="car-plate" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              Ваш номер авто
+            </label>
+            <input
+              id="car-plate"
+              type="text"
+              required
+              placeholder="Ваш номер авто"
+              class="tabular-nums w-full rounded-xl border border-white/10 bg-[#09090B] px-4 py-3 text-sm font-semibold uppercase text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="order-description" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            Описание проблемы
+          </label>
+          <textarea
+            id="order-description"
+            rows="3"
+            required
+            placeholder="Опишите проблему или задачу..."
+            class="w-full rounded-xl border border-white/10 bg-[#09090B] px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+          ></textarea>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="client-name" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              Ваше имя
+            </label>
+            <input
+              id="client-name"
+              type="text"
+              required
+              placeholder="Ваше имя"
+              class="w-full rounded-xl border border-white/10 bg-[#09090B] px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+            />
+          </div>
+
+          <div>
+            <label for="client-phone" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              Ваш телефон
+            </label>
+            <input
+              id="client-phone"
+              type="tel"
+              required
+              placeholder="Ваш телефон"
+              class="tabular-nums w-full rounded-xl border border-white/10 bg-[#09090B] px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+            />
+          </div>
+        </div>
+
+        <div>
+          <span class="mb-2 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+            День недели
+          </span>
+          <div id="days-grid" class="grid grid-cols-4 gap-2 sm:grid-cols-7"></div>
+        </div>
+
+        <div>
+          <div class="mb-2 flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">
+              Часы приёма
+            </span>
+            <span class="text-xs text-zinc-500">Занято неактивно</span>
+          </div>
+          <div id="slots-grid" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <div class="border-t border-white/10 pt-4">
+          <div id="booking-summary" class="tabular-nums mb-3 rounded-xl border border-blue-500/30 bg-blue-600/10 px-4 py-2.5 text-xs font-medium text-blue-200 sm:text-sm"></div>
+          <button type="submit" class="btn-blue w-full rounded-xl px-6 py-3.5 text-sm font-bold">
+            Подтвердить запись
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно подтверждения -->
+  <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="card-dark w-full max-w-md rounded-2xl p-6">
+      <h3 class="font-display text-lg font-bold text-white">Запись подтверждена</h3>
+      <p class="mt-1.5 text-xs text-zinc-400">Заказ сохранён и отображается в админ-панели.</p>
+      <div id="modal-details" class="tabular-nums mt-4 space-y-1.5 rounded-xl border border-white/10 bg-[#09090B] p-4 text-xs text-zinc-300"></div>
+      <button id="close-modal-btn" type="button" class="btn-blue mt-5 w-full rounded-xl px-4 py-2.5 text-sm font-semibold">
+        Закрыть
+      </button>
+    </div>
+  </div>
+
+  <!-- Админ-панель -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md">
+    <div class="card-dark flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 px-6 py-4">
+        <h3 class="font-display text-base font-bold text-white sm:text-lg">Админ-панель</h3>
+        <button id="close-admin-btn" type="button" class="btn-gray rounded-lg p-2 text-zinc-300">
+          <i data-lucide="x" class="h-4 w-4"></i>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap gap-2 border-b border-white/10 bg-[#09090B] px-6 py-3">
+        <button id="admin-tab-orders" type="button" class="btn-blue inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm">
+          Заказы
+          <span id="admin-orders-count" class="tabular-nums rounded-full bg-black/30 px-2 py-0.5 text-xs">0</span>
+        </button>
+        <button id="admin-tab-prices" type="button" class="btn-gray inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm">
+          Поменять цену
+        </button>
+        <button id="admin-tab-manage" type="button" class="btn-gray inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm">
+          Услуги
+        </button>
+        <button id="admin-tab-contacts" type="button" class="btn-gray inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm">
+          Контакты
+        </button>
+      </div>
+
+      <div class="overflow-y-auto p-6">
+        <!-- Заказы -->
+        <div id="admin-panel-orders" class="space-y-3"></div>
+
+        <!-- Поменять цену -->
+        <div id="admin-panel-prices" class="hidden">
+          <form id="price-update-form" class="space-y-4 rounded-2xl border border-white/10 bg-[#09090B] p-5">
+            <div>
+              <label for="admin-service-select" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                Выберите услугу
+              </label>
+              <select
+                id="admin-service-select"
+                class="w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white outline-none focus:border-blue-500"
+              ></select>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <span class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  Текущая цена
+                </span>
+                <div id="admin-current-price" class="tabular-nums rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm font-bold text-zinc-300"></div>
+              </div>
+              <div>
+                <label for="admin-new-price-input" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  Новая цена
+                </label>
+                <input
+                  id="admin-new-price-input"
+                  type="text"
+                  required
+                  placeholder="Введите новую цену"
+                  class="tabular-nums w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm font-semibold text-white outline-none focus:border-blue-500"
+                />
+              </div>
+            </div>
+
+            <div id="price-saved-notice" class="hidden rounded-xl border border-blue-500/30 bg-blue-600/10 px-4 py-2 text-xs font-medium text-blue-200">
+              Цена обновлена.
+            </div>
+
+            <button type="submit" class="btn-blue rounded-xl px-5 py-3 text-sm font-bold">
+              Сохранить цену
+            </button>
+          </form>
+        </div>
+
+        <!-- Добавить / удалить услугу -->
+        <div id="admin-panel-manage" class="hidden space-y-6">
+          <form id="add-service-form" class="space-y-4 rounded-2xl border border-white/10 bg-[#09090B] p-5">
+            <h4 class="font-display text-sm font-bold text-white sm:text-base">Новая услуга</h4>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="new-service-category" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  Раздел
+                </label>
+                <select
+                  id="new-service-category"
+                  class="w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white outline-none focus:border-blue-500"
+                >
+                  <option value="to|ТО">ТО</option>
+                  <option value="repair|Ремонт">Ремонт</option>
+                  <option value="detailing|Детейлинг">Детейлинг</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="new-service-title" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  Название услуги
+                </label>
+                <input
+                  id="new-service-title"
+                  type="text"
+                  required
+                  placeholder="Например, Замена салонного фильтра"
+                  class="w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+                />
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="new-service-duration" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  Время выполнения
+                </label>
+                <input
+                  id="new-service-duration"
+                  type="text"
+                  required
+                  placeholder="Например, 1 ч"
+                  class="tabular-nums w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+                />
+              </div>
+
+              <div>
+                <label for="new-service-price" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  Цена
+                </label>
+                <input
+                  id="new-service-price"
+                  type="text"
+                  required
+                  placeholder="Например, от 4 500 ₽"
+                  class="tabular-nums w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="new-service-desc" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                Краткое описание
+              </label>
+              <input
+                id="new-service-desc"
+                type="text"
+                required
+                placeholder="Что входит в работу..."
+                class="w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+              />
+            </div>
+
+            <button type="submit" class="btn-blue rounded-xl px-5 py-3 text-sm font-bold">
+              Добавить услугу
+            </button>
+          </form>
+
+          <div class="space-y-2.5">
+            <h4 class="font-display text-sm font-bold text-white">Список услуг (удаление)</h4>
+            <div id="admin-service-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Контакты -->
+        <div id="admin-panel-contacts" class="hidden">
+          <form id="contacts-update-form" class="space-y-4 rounded-2xl border border-white/10 bg-[#09090B] p-5">
+            <h4 class="font-display text-sm font-bold text-white sm:text-base">Данные сервиса</h4>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="edit-brand-name" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  Название сервиса
+                </label>
+                <input
+                  id="edit-brand-name"
+                  type="text"
+                  required
+                  placeholder="Название сервиса"
+                  class="w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white outline-none focus:border-blue-500"
+                />
+              </div>
+
+              <div>
+                <label for="edit-phone" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  Телефон
+                </label>
+                <input
+                  id="edit-phone"
+                  type="text"
+                  required
+                  placeholder="Ваш телефон"
+                  class="tabular-nums w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white outline-none focus:border-blue-500"
+                />
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="edit-address" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  Адрес
+                </label>
+                <input
+                  id="edit-address"
+                  type="text"
+                  required
+                  placeholder="Ваш адрес"
+                  class="w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white outline-none focus:border-blue-500"
+                />
+              </div>
+
+              <div>
+                <label for="edit-schedule" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
+                  График работы
+                </label>
+                <input
+                  id="edit-schedule"
+                  type="text"
+                  required
+                  placeholder="Ваш график работы"
+                  class="w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white outline-none focus:border-blue-500"
+                />
+              </div>
+            </div>
+
+            <div id="contacts-saved-notice" class="hidden rounded-xl border border-blue-500/30 bg-blue-600/10 px-4 py-2 text-xs font-medium text-blue-200">
+              Контакты сохранены.
+            </div>
+
+            <button type="submit" class="btn-blue rounded-xl px-5 py-3 text-sm font-bold">
+              Сохранить контакты
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_SERVICES = [
+      { id: 1, category_id: 'to', category_label: 'ТО', title: 'Малое ТО (масло и фильтр)', description: 'Замена моторного масла, фильтра и проверка уровней.', duration: '1,5 ч', price: 'от 15 000 ₽' },
+      { id: 2, category_id: 'to', category_label: 'ТО', title: 'Расширенное ТО с фильтрами', description: 'Масло, воздушный и салонный фильтры, осмотр тормозов.', duration: '2,5 ч', price: 'от 25 000 ₽' },
+      { id: 3, category_id: 'to', category_label: 'ТО', title: 'ТО трансмиссии и редукторов', description: 'Замена технических жидкостей и проверка узлов трансмиссии.', duration: '3 ч', price: 'от 20 000 ₽' },
+      { id: 4, category_id: 'repair', category_label: 'Ремонт', title: 'Компьютерная диагностика и осмотр', description: 'Проверка электронных систем и осмотр автомобиля на подъёмнике.', duration: '1,5 ч', price: 'от 5 000 ₽' },
+      { id: 5, category_id: 'repair', category_label: 'Ремонт', title: 'Замена тормозных дисков и колодок', description: 'Обслуживание суппортов, замена дисков, колодок и датчиков.', duration: '3 ч', price: 'от 18 000 ₽' },
+      { id: 6, category_id: 'repair', category_label: 'Ремонт', title: 'Диагностика ходовой и сход-развал', description: 'Проверка подвески и регулировка углов установки колёс.', duration: '2 ч', price: 'от 7 000 ₽' },
+      { id: 7, category_id: 'detailing', category_label: 'Детейлинг', title: 'Детейлинг-мойка и консервация', description: 'Бережная мойка кузова, дисков и защита покрытий.', duration: '2,5 ч', price: 'от 8 000 ₽' },
+      { id: 8, category_id: 'detailing', category_label: 'Детейлинг', title: 'Защита зон риска плёнкой', description: 'Оклейка передней части кузова и уязвимых элементов.', duration: '1 день', price: 'от 30 000 ₽' },
+      { id: 9, category_id: 'detailing', category_label: 'Детейлинг', title: 'Полировка и керамика кузова', description: 'Восстановительная полировка и гидрофобная защита.', duration: '1 день', price: 'от 25 000 ₽' }
+    ];
+
+    const DEFAULT_CONTACTS = {
+      brandName: 'APEX MOTORSPORT',
+      address: 'Ваш адрес',
+      schedule: 'Ваш график работы',
+      phone: 'Ваш телефон'
+    };
+
+    const STORAGE_KEY = 'apex_store_v3';
+    const CONTACTS_STORAGE_KEY = 'apex_contacts_v1';
+    let db = null;
+    let fallbackServices = JSON.parse(JSON.stringify(INITIAL_SERVICES));
+    let fallbackOrders = [];
+    let activeCategoryId = 'to';
+    let selectedDayOffset = 0;
+    let selectedTimeSlot = '13:00';
+    let selectedServiceTitle = INITIAL_SERVICES[0].title;
+
+    function loadContacts() {
+      try {
+        const raw = localStorage.getItem(CONTACTS_STORAGE_KEY);
+        if (raw) return { ...DEFAULT_CONTACTS, ...JSON.parse(raw) };
+      } catch (_) {}
+      return { ...DEFAULT_CONTACTS };
+    }
+
+    function saveContacts(data) {
+      try {
+        localStorage.setItem(CONTACTS_STORAGE_KEY, JSON.stringify(data));
+      } catch (_) {}
+    }
+
+    let contacts = loadContacts();
+
+    function applyContactsToDom() {
+      document.getElementById('brand-name-header').textContent = contacts.brandName;
+      document.getElementById('brand-name-footer').textContent = contacts.brandName;
+      document.getElementById('footer-address').textContent = contacts.address;
+      document.getElementById('footer-schedule').textContent = contacts.schedule;
+      document.getElementById('footer-phone').textContent = contacts.phone;
+      document.title = `${contacts.brandName} — Автосервис: ТО, диагностика и ремонт`;
+    }
+
+    function syncContactsForm() {
+      document.getElementById('edit-brand-name').value = contacts.brandName;
+      document.getElementById('edit-address').value = contacts.address;
+      document.getElementById('edit-schedule').value = contacts.schedule;
+      document.getElementById('edit-phone').value = contacts.phone;
+    }
+
+    const TIME_SLOTS = ['09:00', '11:00', '13:00', '15:00', '17:00', '19:00'];
+    const BUSY_BY_DAY = {
+      0: ['11:00', '17:00'],
+      1: ['09:00', '15:00'],
+      2: ['13:00', '19:00'],
+      3: ['11:00'],
+      4: ['15:00', '17:00'],
+      5: ['09:00', '13:00'],
+      6: ['17:00']
+    };
+
+    const DAY_SHORT = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+    const DAY_FULL = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+    const MONTHS = ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+
+    function getDays() {
+      const list = [];
+      const base = new Date();
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(base);
+        d.setDate(base.getDate() + i);
+        list.push({
+          offset: i,
+          short: DAY_SHORT[d.getDay()],
+          full: DAY_FULL[d.getDay()],
+          date: `${d.getDate()} ${MONTHS[d.getMonth()]}`
+        });
+      }
+      return list;
+    }
+
+    const DAYS = getDays();
+
+    function execQuery(sql, params = []) {
+      if (!db) return [];
+      const stmt = db.prepare(sql);
+      stmt.bind(params);
+      const rows = [];
+      while (stmt.step()) {
+        rows.push(stmt.getAsObject());
+      }
+      stmt.free();
+      persistSnapshot();
+      return rows;
+    }
+
+    function persistSnapshot() {
+      if (!db) return;
+      try {
+        const binary = db.export();
+        let str = '';
+        for (let i = 0; i < binary.length; i++) {
+          str += String.fromCharCode(binary[i]);
+        }
+        localStorage.setItem(STORAGE_KEY, btoa(str));
+      } catch (_) {}
+    }
+
+    async function initStore() {
+      try {
+        const SQL = await initSqlJs({
+          locateFile: (file) => `https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/${file}`
+        });
+
+        const savedB64 = localStorage.getItem(STORAGE_KEY);
+        if (savedB64) {
+          const raw = atob(savedB64);
+          const bytes = new Uint8Array(raw.length);
+          for (let i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+          db = new SQL.Database(bytes);
+        } else {
+          db = new SQL.Database();
+          db.run(`
+            CREATE TABLE services (
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              category_id TEXT NOT NULL,
+              category_label TEXT NOT NULL,
+              title TEXT NOT NULL,
+              description TEXT NOT NULL,
+              duration TEXT NOT NULL,
+              price TEXT NOT NULL
+            );
+            CREATE TABLE orders (
+              id INTEGER PRIMARY KEY AUTOINCREMENT,
+              order_code TEXT NOT NULL,
+              car_model TEXT NOT NULL,
+              car_plate TEXT NOT NULL,
+              service_title TEXT NOT NULL,
+              problem_desc TEXT NOT NULL,
+              client_name TEXT NOT NULL,
+              client_phone TEXT NOT NULL,
+              slot_text TEXT NOT NULL,
+              status TEXT NOT NULL
+            );
+          `);
+
+          INITIAL_SERVICES.forEach((s) => {
+            execQuery(
+              `INSERT INTO services (category_id, category_label, title, description, duration, price) VALUES (?, ?, ?, ?, ?, ?)`,
+              [s.category_id, s.category_label, s.title, s.description, s.duration, s.price]
+            );
+          });
+        }
+        document.getElementById('db-status').textContent = 'Хранилище: активно';
+      } catch (_) {
+        document.getElementById('db-status').textContent = 'Хранилище: локальное';
+      }
+
+      renderTabs();
+      renderServices();
+      populateServiceSelects();
+      updateOrderBadges();
+    }
+
+    function getCategories() {
+      const rows = db ? execQuery('SELECT * FROM services ORDER BY id ASC') : fallbackServices;
+      const map = new Map();
+      rows.forEach((r) => {
+        if (!map.has(r.category_id)) {
+          map.set(r.category_id, { id: r.category_id, label: r.category_label, items: [] });
+        }
+        map.get(r.category_id).items.push(r);
+      });
+      return Array.from(map.values());
+    }
+
+    function getAllServices() {
+      return db ? execQuery('SELECT * FROM services ORDER BY id ASC') : fallbackServices;
+    }
+
+    function getOrders() {
+      return db ? execQuery('SELECT * FROM orders ORDER BY id DESC') : fallbackOrders;
+    }
+
+    function openBookingModal(serviceTitle = null) {
+      if (serviceTitle) {
+        selectedServiceTitle = serviceTitle;
+        document.getElementById('service-select').value = serviceTitle;
+      }
+      updateSummary();
+      const m = document.getElementById('booking-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeBookingModal() {
+      const m = document.getElementById('booking-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('header-book-btn').addEventListener('click', () => openBookingModal());
+    document.getElementById('hero-book-btn').addEventListener('click', () => openBookingModal());
+    document.getElementById('close-booking-btn').addEventListener('click', closeBookingModal);
+
+    function renderTabs() {
+      const cats = getCategories();
+      const tabsEl = document.getElementById('service-tabs');
+      if (!cats.length) {
+        tabsEl.innerHTML = '';
+        return;
+      }
+      if (!cats.some((c) => c.id === activeCategoryId)) {
+        activeCategoryId = cats[0].id;
+      }
+      tabsEl.innerHTML = cats.map((c) => {
+        const active = c.id === activeCategoryId;
+        return `
+          <button type="button" data-cat="${c.id}" class="cat-tab rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm ${
+            active ? 'btn-blue' : 'btn-gray'
+          }">${c.label}</button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.cat-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCategoryId = btn.getAttribute('data-cat');
+          renderTabs();
+          renderServices();
+        });
+      });
+    }
+
+    function renderServices() {
+      const cats = getCategories();
+      const grid = document.getElementById('services-grid');
+      if (!cats.length) {
+        grid.innerHTML = `<div class="card-dark rounded-2xl p-6 text-sm text-zinc-400 md:col-span-3">Услуги пока не добавлены.</div>`;
+        return;
+      }
+      const current = cats.find((c) => c.id === activeCategoryId) || cats[0];
+
+      grid.innerHTML = current.items.map((item) => `
+        <div class="card-dark flex flex-col justify-between rounded-2xl p-5">
+          <div>
+            <div class="flex items-center justify-between text-xs text-zinc-400">
+              <span class="tabular-nums rounded bg-white/5 px-2 py-0.5">${item.duration}</span>
+              <span class="tabular-nums font-display text-sm font-bold text-white">${item.price}</span>
+            </div>
+            <h3 class="mt-3 text-base font-bold text-white">${item.title}</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-zinc-400 sm:text-sm">${item.description}</p>
+          </div>
+          <button type="button" data-title="${item.title.replace(/"/g, '&quot;')}" class="pick-service btn-gray mt-5 w-full rounded-xl px-4 py-2.5 text-xs font-semibold">
+            Выбрать услугу
+          </button>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.pick-service').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openBookingModal(btn.getAttribute('data-title'));
+        });
+      });
+    }
+
+    function populateServiceSelects() {
+      const all = getAllServices();
+      const bookingSelect = document.getElementById('service-select');
+      if (!all.length) {
+        bookingSelect.innerHTML = `<option value="">Нет доступных услуг</option>`;
+        selectedServiceTitle = '';
+        updateSummary();
+        return;
+      }
+      bookingSelect.innerHTML = all.map(
+        (s) => `<option value="${s.title.replace(/"/g, '&quot;')}">${s.title} (${s.price})</option>`
+      ).join('');
+      if (all.some((s) => s.title === selectedServiceTitle)) {
+        bookingSelect.value = selectedServiceTitle;
+      } else {
+        selectedServiceTitle = all[0].title;
+        bookingSelect.value = selectedServiceTitle;
+      }
+
+      const adminSelect = document.getElementById('admin-service-select');
+      const prevId = adminSelect.value;
+      adminSelect.innerHTML = all.map((s) => `<option value="${s.id}">${s.title}</option>`).join('');
+      adminSelect.value = all.some((s) => String(s.id) === String(prevId)) ? prevId : String(all[0].id);
+      syncAdminPrice();
+      updateSummary();
+    }
+
+    document.getElementById('service-select').addEventListener('change', (e) => {
+      selectedServiceTitle = e.target.value;
+      updateSummary();
+    });
+
+    function renderDays() {
+      const wrap = document.getElementById('days-grid');
+      wrap.innerHTML = DAYS.map((d) => {
+        const active = d.offset === selectedDayOffset;
+        return `
+          <button type="button" data-offset="${d.offset}" class="day-btn flex flex-col items-center rounded-xl px-2 py-2.5 text-center ${
+            active ? 'btn-blue' : 'btn-gray'
+          }">
+            <span class="text-xs font-bold uppercase">${d.short}</span>
+            <span class="tabular-nums mt-0.5 text-[11px] opacity-80">${d.date}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.day-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedDayOffset = Number(btn.getAttribute('data-offset'));
+          const busy = BUSY_BY_DAY[selectedDayOffset] || [];
+          if (busy.includes(selectedTimeSlot)) {
+            selectedTimeSlot = TIME_SLOTS.find((t) => !busy.includes(t)) || '';
+          }
+          renderDays();
+          renderSlots();
+          updateSummary();
+        });
+      });
+    }
+
+    function renderSlots() {
+      const wrap = document.getElementById('slots-grid');
+      const busy = BUSY_BY_DAY[selectedDayOffset] || [];
+      wrap.innerHTML = TIME_SLOTS.map((slot) => {
+        if (busy.includes(slot)) {
+          return `<button type="button" disabled class="tabular-nums cursor-not-allowed rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2 text-xs text-zinc-600 line-through">${slot}</button>`;
+        }
+        const active = slot === selectedTimeSlot;
+        return `
+          <button type="button" data-slot="${slot}" class="slot-btn tabular-nums rounded-xl px-3 py-2 text-xs font-semibold sm:text-sm ${
+            active ? 'btn-blue' : 'btn-gray'
+          }">${slot}</button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.slot-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedTimeSlot = btn.getAttribute('data-slot');
+          renderSlots();
+          updateSummary();
+        });
+      });
+    }
+
+    function updateSummary() {
+      const day = DAYS[selectedDayOffset] || DAYS[0];
+      const plate = document.getElementById('car-plate').value.trim().toUpperCase();
+      const plateStr = plate ? ` [${plate}]` : '';
+      const srvStr = selectedServiceTitle || 'услуга не выбрана';
+      document.getElementById('booking-summary').textContent =
+        `${day.full} (${day.date}), ${selectedTimeSlot || 'выберите время'} • ${srvStr}${plateStr}`;
+    }
+
+    document.getElementById('car-plate').addEventListener('input', (e) => {
+      e.target.value = e.target.value.toUpperCase();
+      updateSummary();
+    });
+
+    function updateOrderBadges() {
+      const count = getOrders().length;
+      document.getElementById('orders-badge').textContent = String(count);
+      document.getElementById('admin-orders-count').textContent = String(count);
+    }
+
+    function renderAdminOrders() {
+      const list = getOrders();
+      const box = document.getElementById('admin-panel-orders');
+      if (!list.length) {
+        box.innerHTML = `<div class="rounded-xl border border-white/10 bg-[#09090B] p-6 text-center text-sm text-zinc-400">Заказов пока нет.</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map((o) => `
+        <div class="rounded-xl border border-white/10 bg-[#09090B] p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5 text-xs">
+            <div class="tabular-nums flex flex-wrap items-center gap-2">
+              <span class="rounded bg-blue-600/20 px-2 py-0.5 font-bold text-blue-300">${o.order_code}</span>
+              <strong class="text-white">${o.car_model}</strong>
+              <span class="rounded bg-zinc-800 px-2 py-0.5 font-bold uppercase text-white">${o.car_plate}</span>
+              <span class="text-zinc-400">${o.slot_text}</span>
+            </div>
+            <select data-id="${o.id}" class="order-status rounded-lg border border-white/15 bg-[#121215] px-2.5 py-1 text-xs font-semibold text-white">
+              <option value="Новый" ${o.status === 'Новый' ? 'selected' : ''}>Новый</option>
+              <option value="В работе" ${o.status === 'В работе' ? 'selected' : ''}>В работе</option>
+              <option value="Готов" ${o.status === 'Готов' ? 'selected' : ''}>Готов</option>
+            </select>
+          </div>
+          <div class="mt-2.5 space-y-1 text-xs text-zinc-300">
+            <div><span class="text-zinc-500">Услуга:</span> ${o.service_title}</div>
+            <div><span class="text-zinc-500">Проблема:</span> ${o.problem_desc}</div>
+            <div class="text-zinc-400">${o.client_name} • <span class="tabular-nums">${o.client_phone}</span></div>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.order-status').forEach((sel) => {
+        sel.addEventListener('change', (e) => {
+          const id = e.target.getAttribute('data-id');
+          if (db) {
+            execQuery('UPDATE orders SET status = ? WHERE id = ?', [e.target.value, Number(id)]);
+          } else {
+            const item = fallbackOrders.find((x) => String(x.id) === String(id));
+            if (item) item.status = e.target.value;
+          }
+        });
+      });
+    }
+
+    function syncAdminPrice() {
+      const all = getAllServices();
+      if (!all.length) {
+        document.getElementById('admin-current-price').textContent = '—';
+        document.getElementById('admin-new-price-input').value = '';
+        return;
+      }
+      const id = document.getElementById('admin-service-select').value;
+      const item = all.find((s) => String(s.id) === String(id)) || all[0];
+      document.getElementById('admin-current-price').textContent = item.price;
+      document.getElementById('admin-new-price-input').value = item.price;
+    }
+
+    document.getElementById('admin-service-select').addEventListener('change', () => {
+      document.getElementById('price-saved-notice').classList.add('hidden');
+      syncAdminPrice();
+    });
+
+    document.getElementById('price-update-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('admin-service-select').value;
+      const newPrice = document.getElementById('admin-new-price-input').value.trim();
+      if (!newPrice || !id) return;
+      if (db) {
+        execQuery('UPDATE services SET price = ? WHERE id = ?', [newPrice, Number(id)]);
+      } else {
+        const item = fallbackServices.find((s) => String(s.id) === String(id));
+        if (item) item.price = newPrice;
+      }
+      renderServices();
+      populateServiceSelects();
+      document.getElementById('price-saved-notice').classList.remove('hidden');
+    });
+
+    function renderManageList() {
+      const all = getAllServices();
+      const box = document.getElementById('admin-service-list');
+      if (!all.length) {
+        box.innerHTML = `<div class="rounded-xl border border-white/10 bg-[#09090B] p-4 text-xs text-zinc-400">Список услуг пуст.</div>`;
+        return;
+      }
+      box.innerHTML = all.map((s) => `
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#09090B] px-4 py-3 text-xs">
+          <div>
+            <span class="rounded bg-white/5 px-2 py-0.5 text-zinc-400">${s.category_label}</span>
+            <strong class="ml-2 text-white">${s.title}</strong>
+            <span class="tabular-nums ml-2 text-blue-300">${s.price}</span>
+          </div>
+          <button type="button" data-delete-id="${s.id}" class="delete-service-btn btn-gray rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:text-white">
+            Удалить
+          </button>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.delete-service-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const delId = btn.getAttribute('data-delete-id');
+          if (db) {
+            execQuery('DELETE FROM services WHERE id = ?', [Number(delId)]);
+          } else {
+            fallbackServices = fallbackServices.filter((s) => String(s.id) !== String(delId));
+          }
+          renderTabs();
+          renderServices();
+          populateServiceSelects();
+          renderManageList();
+        });
+      });
+    }
+
+    document.getElementById('add-service-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const [catId, catLabel] = document.getElementById('new-service-category').value.split('|');
+      const title = document.getElementById('new-service-title').value.trim();
+      const duration = document.getElementById('new-service-duration').value.trim();
+      const price = document.getElementById('new-service-price').value.trim();
+      const description = document.getElementById('new-service-desc').value.trim();
+      if (!title || !duration || !price || !description) return;
+
+      if (db) {
+        execQuery(
+          `INSERT INTO services (category_id, category_label, title, description, duration, price) VALUES (?, ?, ?, ?, ?, ?)`,
+          [catId, catLabel, title, description, duration, price]
+        );
+      } else {
+        fallbackServices.push({
+          id: Date.now(),
+          category_id: catId,
+          category_label: catLabel,
+          title,
+          description,
+          duration,
+          price
+        });
+      }
+
+      e.target.reset();
+      activeCategoryId = catId;
+      renderTabs();
+      renderServices();
+      populateServiceSelects();
+      renderManageList();
+    });
+
+    document.getElementById('contacts-update-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      contacts = {
+        brandName: document.getElementById('edit-brand-name').value.trim() || DEFAULT_CONTACTS.brandName,
+        address: document.getElementById('edit-address').value.trim() || DEFAULT_CONTACTS.address,
+        schedule: document.getElementById('edit-schedule').value.trim() || DEFAULT_CONTACTS.schedule,
+        phone: document.getElementById('edit-phone').value.trim() || DEFAULT_CONTACTS.phone
+      };
+      saveContacts(contacts);
+      applyContactsToDom();
+      document.getElementById('contacts-saved-notice').classList.remove('hidden');
+    });
+
+    function setAdminTab(tab) {
+      const tabs = {
+        orders: { btn: document.getElementById('admin-tab-orders'), panel: document.getElementById('admin-panel-orders') },
+        prices: { btn: document.getElementById('admin-tab-prices'), panel: document.getElementById('admin-panel-prices') },
+        manage: { btn: document.getElementById('admin-tab-manage'), panel: document.getElementById('admin-panel-manage') },
+        contacts: { btn: document.getElementById('admin-tab-contacts'), panel: document.getElementById('admin-panel-contacts') }
+      };
+
+      Object.values(tabs).forEach(({ btn, panel }) => {
+        btn.className = 'btn-gray inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm';
+        panel.classList.add('hidden');
+      });
+
+      const current = tabs[tab] || tabs.orders;
+      current.btn.className = 'btn-blue inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm';
+      current.panel.classList.remove('hidden');
+
+      if (tab === 'orders') renderAdminOrders();
+      if (tab === 'prices') {
+        document.getElementById('price-saved-notice').classList.add('hidden');
+        syncAdminPrice();
+      }
+      if (tab === 'manage') renderManageList();
+      if (tab === 'contacts') {
+        document.getElementById('contacts-saved-notice').classList.add('hidden');
+        syncContactsForm();
+      }
+    }
+
+    document.getElementById('admin-tab-orders').addEventListener('click', () => setAdminTab('orders'));
+    document.getElementById('admin-tab-prices').addEventListener('click', () => setAdminTab('prices'));
+    document.getElementById('admin-tab-manage').addEventListener('click', () => setAdminTab('manage'));
+    document.getElementById('admin-tab-contacts').addEventListener('click', () => setAdminTab('contacts'));
+
+    document.getElementById('open-admin-btn').addEventListener('click', () => {
+      updateOrderBadges();
+      setAdminTab('orders');
+      const m = document.getElementById('admin-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    });
+
+    document.getElementById('close-admin-btn').addEventListener('click', () => {
+      const m = document.getElementById('admin-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+
+    document.getElementById('booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!selectedTimeSlot || !selectedServiceTitle) return;
+
+      const day = DAYS[selectedDayOffset] || DAYS[0];
+      const carModel = document.getElementById('car-model').value.trim();
+      const carPlate = document.getElementById('car-plate').value.trim().toUpperCase();
+      const problemDesc = document.getElementById('order-description').value.trim();
+      const clientName = document.getElementById('client-name').value.trim();
+      const clientPhone = document.getElementById('client-phone').value.trim();
+      const orderCode = 'ORD-' + Math.floor(100000 + Math.random() * 900000);
+      const slotText = `${day.full}, ${day.date} в ${selectedTimeSlot}`;
+
+      if (db) {
+        execQuery(
+          `INSERT INTO orders (order_code, car_model, car_plate, service_title, problem_desc, client_name, client_phone, slot_text, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+          [orderCode, carModel, carPlate, selectedServiceTitle, problemDesc, clientName, clientPhone, slotText, 'Новый']
+        );
+      } else {
+        fallbackOrders.unshift({
+          id: Date.now(),
+          order_code: orderCode,
+          car_model: carModel,
+          car_plate: carPlate,
+          service_title: selectedServiceTitle,
+          problem_desc: problemDesc,
+          client_name: clientName,
+          client_phone: clientPhone,
+          slot_text: slotText,
+          status: 'Новый'
+        });
+      }
+
+      closeBookingModal();
+      updateOrderBadges();
+      document.getElementById('modal-details').innerHTML = `
+        <div><span class="text-zinc-500">Номер заявки:</span> <strong class="text-white">${orderCode}</strong></div>
+        <div><span class="text-zinc-500">Время:</span> <strong class="text-white">${slotText}</strong></div>
+        <div><span class="text-zinc-500">Авто и номер:</span> <strong class="text-white">${carModel} (${carPlate})</strong></div>
+        <div><span class="text-zinc-500">Услуга:</span> <strong class="text-white">${selectedServiceTitle}</strong></div>
+        <div><span class="text-zinc-500">Проблема:</span> <span>${problemDesc}</span></div>
+        <div><span class="text-zinc-500">Клиент:</span> <span>${clientName} (${clientPhone})</span></div>
+      `;
+
+      const m = document.getElementById('confirmation-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    });
+
+    document.getElementById('close-modal-btn').addEventListener('click', () => {
+      const m = document.getElementById('confirmation-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    });
+
+    applyContactsToDom();
+    renderDays();
+    renderSlots();
+    updateSummary();
+    initStore();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
