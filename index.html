@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
   <!-- SEO -->
   <title>APEX MOTORSPORT — Автосервис: ТО, диагностика и ремонт</title>
@@ -45,10 +45,12 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.min.js"></script>
   <style>
-    body {
+    html, body {
       background-color: #09090B;
       color: #F8FAFC;
       font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
     }
     .font-display {
       font-family: 'Unbounded', sans-serif;
@@ -83,18 +85,26 @@
       background-color: #3F3F46;
       border-color: rgba(255, 255, 255, 0.22);
     }
+    input, select, textarea {
+      font-size: 16px;
+    }
+    @media (min-width: 640px) {
+      input, select, textarea {
+        font-size: 14px;
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-blue-600 selection:text-white">
 
   <!-- Шапка -->
   <header class="sticky top-0 z-40 border-b border-white/10 bg-[#09090B]/95 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-      <a href="#" class="flex items-center gap-2.5">
-        <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600/20 text-blue-400">
-          <i data-lucide="gauge" class="h-5 w-5"></i>
+    <div class="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3.5 py-3 sm:px-6 sm:py-3.5">
+      <a href="#" class="flex min-w-0 items-center gap-2 sm:gap-2.5">
+        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-600/20 text-blue-400 sm:h-9 sm:w-9">
+          <i data-lucide="gauge" class="h-4 w-4 sm:h-5 sm:w-5"></i>
         </span>
-        <span id="brand-name-header" class="font-display text-sm font-bold tracking-wider text-white sm:text-base">APEX MOTORSPORT</span>
+        <span id="brand-name-header" class="font-display truncate text-xs font-bold tracking-wider text-white sm:text-base">APEX MOTORSPORT</span>
       </a>
 
       <nav class="hidden items-center gap-6 text-sm font-medium text-zinc-300 md:flex">
@@ -102,69 +112,67 @@
         <a href="#contacts" class="transition hover:text-white">Контакты</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
-        <button id="open-admin-btn" type="button" class="btn-gray inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold">
+      <div class="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+        <button id="open-admin-btn" type="button" class="btn-gray inline-flex items-center gap-1 rounded-lg px-2.5 py-2 text-xs font-semibold sm:gap-1.5 sm:px-3">
           <i data-lucide="shield" class="h-3.5 w-3.5 text-blue-400"></i>
-          Админ-панель
+          <span>Админ</span>
           <span id="orders-badge" class="tabular-nums rounded-full bg-zinc-700 px-1.5 py-0.5 text-[10px] font-bold text-white">0</span>
         </button>
-        <button id="header-book-btn" type="button" class="btn-blue rounded-lg px-4 py-2 text-xs font-semibold sm:text-sm">
+        <button id="header-book-btn" type="button" class="btn-blue rounded-lg px-3 py-2 text-xs font-semibold sm:px-4 sm:text-sm">
           Записаться
         </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- Hero -->
-    <section class="relative overflow-hidden border-b border-white/10">
-      <div class="relative min-h-[520px] w-full">
-        <img
-          src="https://cdn.displate.com/artwork/270x380/2026-02-04/12bc7d20-f33d-4835-b7e6-a7f1bdfe5b14.jpg"
-          alt="Тёмный спортивный седан ночью под дождём"
-          class="h-full min-h-[520px] w-full scale-95 object-cover object-center opacity-55 transition duration-500"
-        />
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09090B] via-[#09090B]/80 to-[#09090B]/35"></div>
-        <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-[#09090B]/65"></div>
+  <main class="overflow-x-hidden">
+    <!-- Hero с белым BMW на фоне и контентом поверх -->
+    <section class="relative overflow-hidden border-b border-white/10 bg-[#09090B]">
+      <img
+        src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcTrMeFJ8wrcKsM_3CeDMWXGU_LwOwTV4Ah7PbxaCwyE9v6BOB3HewU-cn_pevymUVWKy6smBYpJERQN8CU"
+        alt="Белый спортивный автомобиль BMW на фоне"
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-45"
+      />
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#09090B]/95 via-[#09090B]/80 to-[#09090B]/45"></div>
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#09090B] via-transparent to-[#09090B]/60"></div>
 
-        <div class="relative z-10 mx-auto flex min-h-[520px] max-w-6xl flex-col justify-center px-4 py-12 sm:px-6">
-          <div class="max-w-2xl">
-            <div class="inline-flex items-center gap-2 rounded-full border border-blue-500/35 bg-blue-600/15 px-3.5 py-1 text-xs font-semibold text-blue-300">
-              <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
-              Спецпредложение: бесплатная компьютерная диагностика при записи
+      <div class="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 rounded-full border border-blue-500/35 bg-blue-600/20 px-3 py-1 text-[11px] font-semibold text-blue-200 sm:px-3.5 sm:text-xs">
+            <i data-lucide="sparkles" class="h-3.5 w-3.5 shrink-0 text-blue-300"></i>
+            <span>Бесплатная компьютерная диагностика при записи</span>
+          </div>
+
+          <h1 class="font-display mt-3.5 text-2xl font-extrabold leading-tight text-white sm:text-4xl lg:text-[42px]">
+            Автосервис без переплат и лишних работ
+          </h1>
+
+          <p class="mt-3 text-xs leading-relaxed text-zinc-200 sm:mt-3.5 sm:text-base">
+            Согласуем смету до начала ремонта, отправляем фотоотчёт по этапам и даём гарантию на выполненные работы. Запишитесь на удобный день и час в один клик.
+          </p>
+
+          <div class="mt-5 flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <button id="hero-book-btn" type="button" class="btn-blue inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold sm:flex-initial sm:px-6">
+              Записаться на приём
+              <i data-lucide="calendar-plus" class="h-4 w-4"></i>
+            </button>
+            <a href="#services" class="btn-gray inline-flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold sm:flex-initial sm:px-5">
+              Смотреть услуги
+            </a>
+          </div>
+
+          <div class="mt-6 grid grid-cols-3 gap-2 text-left sm:gap-3">
+            <div class="rounded-xl border border-white/10 bg-[#121215]/90 p-2.5 backdrop-blur-sm sm:p-3">
+              <div class="tabular-nums text-xs font-bold text-white sm:text-sm">0 ₽ диагностика</div>
+              <div class="mt-0.5 text-[11px] text-zinc-400 sm:text-xs">При записи онлайн</div>
             </div>
-
-            <h1 class="font-display mt-4 text-3xl font-extrabold leading-tight text-white sm:text-5xl">
-              Автосервис без переплат и лишних работ
-            </h1>
-
-            <p class="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
-              Согласуем смету до начала ремонта, отправляем фотоотчёт по этапам и даём гарантию на выполненные работы. Запишитесь на удобный день и час в один клик.
-            </p>
-
-            <div class="mt-6 flex flex-wrap gap-3">
-              <button id="hero-book-btn" type="button" class="btn-blue inline-flex items-center gap-2 rounded-xl px-6 py-3.5 text-sm font-semibold">
-                Записаться на приём
-                <i data-lucide="calendar-plus" class="h-4 w-4"></i>
-              </button>
-              <a href="#services" class="btn-gray inline-flex items-center gap-2 rounded-xl px-5 py-3.5 text-sm font-semibold">
-                Смотреть услуги
-              </a>
+            <div class="rounded-xl border border-white/10 bg-[#121215]/90 p-2.5 backdrop-blur-sm sm:p-3">
+              <div class="tabular-nums text-xs font-bold text-white sm:text-sm">Смета до старта</div>
+              <div class="mt-0.5 text-[11px] text-zinc-400 sm:text-xs">Без скрытых доплат</div>
             </div>
-
-            <div class="mt-8 grid grid-cols-3 gap-3 text-left">
-              <div class="card-dark rounded-xl p-3">
-                <div class="tabular-nums text-sm font-bold text-white">0 ₽ диагностика</div>
-                <div class="mt-0.5 text-xs text-zinc-400">При записи онлайн</div>
-              </div>
-              <div class="card-dark rounded-xl p-3">
-                <div class="tabular-nums text-sm font-bold text-white">Смета до старта</div>
-                <div class="mt-0.5 text-xs text-zinc-400">Без скрытых доплат</div>
-              </div>
-              <div class="card-dark rounded-xl p-3">
-                <div class="tabular-nums text-sm font-bold text-white">Гарантия качества</div>
-                <div class="mt-0.5 text-xs text-zinc-400">На работу и запчасти</div>
-              </div>
+            <div class="rounded-xl border border-white/10 bg-[#121215]/90 p-2.5 backdrop-blur-sm sm:p-3">
+              <div class="tabular-nums text-xs font-bold text-white sm:text-sm">Гарантия качества</div>
+              <div class="mt-0.5 text-[11px] text-zinc-400 sm:text-xs">На работу и запчасти</div>
             </div>
           </div>
         </div>
@@ -172,29 +180,29 @@
     </section>
 
     <!-- Услуги и цены -->
-    <section id="services" class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-      <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <section id="services" class="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end sm:gap-4">
         <div>
-          <h2 class="font-display text-2xl font-bold text-white sm:text-3xl">Услуги и цены</h2>
-          <p class="mt-1.5 text-sm text-zinc-400">Нажмите «Выбрать услугу», чтобы открыть окно записи с выбранной позицией.</p>
+          <h2 class="font-display text-xl font-bold text-white sm:text-3xl">Услуги и цены</h2>
+          <p class="mt-1 text-xs text-zinc-400 sm:text-sm">Нажмите «Выбрать услугу», чтобы открыть окно записи с выбранной позицией.</p>
         </div>
         <span id="db-status" class="tabular-nums text-xs font-medium text-blue-400">Хранилище: готово</span>
       </div>
 
-      <div id="service-tabs" class="mt-6 flex flex-wrap gap-2"></div>
-      <div id="services-grid" class="mt-6 grid gap-4 md:grid-cols-3"></div>
+      <div id="service-tabs" class="mt-4 flex flex-wrap gap-2 sm:mt-5"></div>
+      <div id="services-grid" class="mt-4 grid gap-3.5 sm:mt-5 sm:gap-4 md:grid-cols-3"></div>
     </section>
   </main>
 
   <!-- Компактный футер -->
-  <footer id="contacts" class="border-t border-white/10 bg-[#0d0d10] py-10">
-    <div class="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 text-xs text-zinc-400 sm:flex-row sm:items-center sm:px-6">
-      <div>
+  <footer id="contacts" class="border-t border-white/10 bg-[#0d0d10] py-7 sm:py-9">
+    <div class="mx-auto flex max-w-6xl flex-col justify-between gap-3 px-4 text-xs text-zinc-400 sm:flex-row sm:items-center sm:gap-4 sm:px-6">
+      <div class="leading-relaxed">
         <span id="brand-name-footer" class="font-display font-bold text-white">APEX MOTORSPORT</span> •
         <span id="footer-address">Ваш адрес</span> •
         <span id="footer-schedule">Ваш график работы</span>
       </div>
-      <div class="tabular-nums flex items-center gap-4">
+      <div class="tabular-nums flex items-center justify-between gap-4 sm:justify-end">
         <span id="footer-phone" class="font-semibold text-white">Ваш телефон</span>
         <span>© 2026</span>
       </div>
@@ -202,30 +210,30 @@
   </footer>
 
   <!-- Модальное окно онлайн-записи -->
-  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md">
-    <div class="card-dark flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl">
-      <div class="flex items-center justify-between border-b border-white/10 px-6 py-4">
-        <div>
-          <h3 class="font-display text-base font-bold text-white sm:text-lg">Онлайн-запись</h3>
-          <p class="text-xs text-zinc-400">Выберите услугу, ваш номер авто, описание проблемы, день и час</p>
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/85 p-2.5 backdrop-blur-md sm:items-center sm:p-4">
+    <div class="card-dark flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl">
+      <div class="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3.5 sm:px-6 sm:py-4">
+        <div class="min-w-0">
+          <h3 class="font-display text-sm font-bold text-white sm:text-lg">Онлайн-запись</h3>
+          <p class="truncate text-xs text-zinc-400">Услуга, номер авто, описание проблемы, день и час</p>
         </div>
-        <button id="close-booking-btn" type="button" class="btn-gray rounded-lg p-2 text-zinc-300">
+        <button id="close-booking-btn" type="button" aria-label="Закрыть" class="btn-gray shrink-0 rounded-lg p-2 text-zinc-300">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
 
-      <form id="booking-form" class="space-y-4 overflow-y-auto p-6">
+      <form id="booking-form" class="space-y-3.5 overflow-y-auto p-4 sm:space-y-4 sm:p-6">
         <div>
           <label for="service-select" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
             Выбор услуги
           </label>
           <select
             id="service-select"
-            class="w-full rounded-xl border border-white/10 bg-[#09090B] px-4 py-3 text-sm text-white outline-none focus:border-blue-500"
+            class="w-full rounded-xl border border-white/10 bg-[#09090B] px-3.5 py-3 text-white outline-none focus:border-blue-500 sm:px-4"
           ></select>
         </div>
 
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="grid gap-3.5 sm:grid-cols-2 sm:gap-4">
           <div>
             <label for="car-model" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
               Ваш автомобиль
@@ -235,7 +243,7 @@
               type="text"
               required
               placeholder="Ваш автомобиль"
-              class="w-full rounded-xl border border-white/10 bg-[#09090B] px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+              class="w-full rounded-xl border border-white/10 bg-[#09090B] px-3.5 py-3 text-white placeholder-zinc-500 outline-none focus:border-blue-500 sm:px-4"
             />
           </div>
 
@@ -248,7 +256,7 @@
               type="text"
               required
               placeholder="Ваш номер авто"
-              class="tabular-nums w-full rounded-xl border border-white/10 bg-[#09090B] px-4 py-3 text-sm font-semibold uppercase text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+              class="tabular-nums w-full rounded-xl border border-white/10 bg-[#09090B] px-3.5 py-3 font-semibold uppercase text-white placeholder-zinc-500 outline-none focus:border-blue-500 sm:px-4"
             />
           </div>
         </div>
@@ -262,11 +270,11 @@
             rows="3"
             required
             placeholder="Опишите проблему или задачу..."
-            class="w-full rounded-xl border border-white/10 bg-[#09090B] px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+            class="w-full rounded-xl border border-white/10 bg-[#09090B] px-3.5 py-3 text-white placeholder-zinc-500 outline-none focus:border-blue-500 sm:px-4"
           ></textarea>
         </div>
 
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="grid gap-3.5 sm:grid-cols-2 sm:gap-4">
           <div>
             <label for="client-name" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
               Ваше имя
@@ -276,7 +284,7 @@
               type="text"
               required
               placeholder="Ваше имя"
-              class="w-full rounded-xl border border-white/10 bg-[#09090B] px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+              class="w-full rounded-xl border border-white/10 bg-[#09090B] px-3.5 py-3 text-white placeholder-zinc-500 outline-none focus:border-blue-500 sm:px-4"
             />
           </div>
 
@@ -289,7 +297,7 @@
               type="tel"
               required
               placeholder="Ваш телефон"
-              class="tabular-nums w-full rounded-xl border border-white/10 bg-[#09090B] px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+              class="tabular-nums w-full rounded-xl border border-white/10 bg-[#09090B] px-3.5 py-3 text-white placeholder-zinc-500 outline-none focus:border-blue-500 sm:px-4"
             />
           </div>
         </div>
@@ -306,14 +314,14 @@
             <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">
               Часы приёма
             </span>
-            <span class="text-xs text-zinc-500">Занято неактивно</span>
+            <span class="text-[11px] text-zinc-500 sm:text-xs">Занято неактивно</span>
           </div>
           <div id="slots-grid" class="grid grid-cols-3 gap-2"></div>
         </div>
 
-        <div class="border-t border-white/10 pt-4">
-          <div id="booking-summary" class="tabular-nums mb-3 rounded-xl border border-blue-500/30 bg-blue-600/10 px-4 py-2.5 text-xs font-medium text-blue-200 sm:text-sm"></div>
-          <button type="submit" class="btn-blue w-full rounded-xl px-6 py-3.5 text-sm font-bold">
+        <div class="border-t border-white/10 pt-3.5 sm:pt-4">
+          <div id="booking-summary" class="tabular-nums mb-3 rounded-xl border border-blue-500/30 bg-blue-600/10 px-3.5 py-2.5 text-xs font-medium text-blue-200 sm:px-4 sm:text-sm"></div>
+          <button type="submit" class="btn-blue w-full rounded-xl px-5 py-3.5 text-sm font-bold">
             Подтвердить запись
           </button>
         </div>
@@ -322,57 +330,57 @@
   </div>
 
   <!-- Модальное окно подтверждения -->
-  <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-    <div class="card-dark w-full max-w-md rounded-2xl p-6">
-      <h3 class="font-display text-lg font-bold text-white">Запись подтверждена</h3>
+  <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 backdrop-blur-sm sm:p-4">
+    <div class="card-dark w-full max-w-md rounded-2xl p-5 sm:p-6">
+      <h3 class="font-display text-base font-bold text-white sm:text-lg">Запись подтверждена</h3>
       <p class="mt-1.5 text-xs text-zinc-400">Заказ сохранён и отображается в админ-панели.</p>
-      <div id="modal-details" class="tabular-nums mt-4 space-y-1.5 rounded-xl border border-white/10 bg-[#09090B] p-4 text-xs text-zinc-300"></div>
-      <button id="close-modal-btn" type="button" class="btn-blue mt-5 w-full rounded-xl px-4 py-2.5 text-sm font-semibold">
+      <div id="modal-details" class="tabular-nums mt-4 space-y-1.5 rounded-xl border border-white/10 bg-[#09090B] p-3.5 text-xs text-zinc-300 sm:p-4"></div>
+      <button id="close-modal-btn" type="button" class="btn-blue mt-5 w-full rounded-xl px-4 py-3 text-sm font-semibold">
         Закрыть
       </button>
     </div>
   </div>
 
   <!-- Админ-панель -->
-  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 p-4 backdrop-blur-md">
-    <div class="card-dark flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl">
-      <div class="flex items-center justify-between border-b border-white/10 px-6 py-4">
-        <h3 class="font-display text-base font-bold text-white sm:text-lg">Админ-панель</h3>
-        <button id="close-admin-btn" type="button" class="btn-gray rounded-lg p-2 text-zinc-300">
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-end justify-center bg-black/85 p-2.5 backdrop-blur-md sm:items-center sm:p-4">
+    <div class="card-dark flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 px-4 py-3.5 sm:px-6 sm:py-4">
+        <h3 class="font-display text-sm font-bold text-white sm:text-lg">Админ-панель</h3>
+        <button id="close-admin-btn" type="button" aria-label="Закрыть админ-панель" class="btn-gray rounded-lg p-2 text-zinc-300">
           <i data-lucide="x" class="h-4 w-4"></i>
         </button>
       </div>
 
-      <div class="flex flex-wrap gap-2 border-b border-white/10 bg-[#09090B] px-6 py-3">
-        <button id="admin-tab-orders" type="button" class="btn-blue inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm">
+      <div class="flex flex-wrap gap-1.5 border-b border-white/10 bg-[#09090B] px-4 py-2.5 sm:gap-2 sm:px-6 sm:py-3">
+        <button id="admin-tab-orders" type="button" class="btn-blue inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold sm:gap-2 sm:px-4 sm:text-sm">
           Заказы
-          <span id="admin-orders-count" class="tabular-nums rounded-full bg-black/30 px-2 py-0.5 text-xs">0</span>
+          <span id="admin-orders-count" class="tabular-nums rounded-full bg-black/30 px-1.5 py-0.5 text-[11px] sm:px-2 sm:text-xs">0</span>
         </button>
-        <button id="admin-tab-prices" type="button" class="btn-gray inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm">
+        <button id="admin-tab-prices" type="button" class="btn-gray inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold sm:px-4 sm:text-sm">
           Поменять цену
         </button>
-        <button id="admin-tab-manage" type="button" class="btn-gray inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm">
+        <button id="admin-tab-manage" type="button" class="btn-gray inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold sm:px-4 sm:text-sm">
           Услуги
         </button>
-        <button id="admin-tab-contacts" type="button" class="btn-gray inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm">
+        <button id="admin-tab-contacts" type="button" class="btn-gray inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold sm:px-4 sm:text-sm">
           Контакты
         </button>
       </div>
 
-      <div class="overflow-y-auto p-6">
+      <div class="overflow-y-auto p-4 sm:p-6">
         <!-- Заказы -->
         <div id="admin-panel-orders" class="space-y-3"></div>
 
         <!-- Поменять цену -->
         <div id="admin-panel-prices" class="hidden">
-          <form id="price-update-form" class="space-y-4 rounded-2xl border border-white/10 bg-[#09090B] p-5">
+          <form id="price-update-form" class="space-y-4 rounded-2xl border border-white/10 bg-[#09090B] p-4 sm:p-5">
             <div>
               <label for="admin-service-select" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
                 Выберите услугу
               </label>
               <select
                 id="admin-service-select"
-                class="w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white outline-none focus:border-blue-500"
+                class="w-full rounded-xl border border-white/10 bg-[#121215] px-3.5 py-3 text-white outline-none focus:border-blue-500 sm:px-4"
               ></select>
             </div>
 
@@ -381,7 +389,7 @@
                 <span class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
                   Текущая цена
                 </span>
-                <div id="admin-current-price" class="tabular-nums rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm font-bold text-zinc-300"></div>
+                <div id="admin-current-price" class="tabular-nums rounded-xl border border-white/10 bg-[#121215] px-3.5 py-3 text-sm font-bold text-zinc-300 sm:px-4"></div>
               </div>
               <div>
                 <label for="admin-new-price-input" class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-zinc-400">
@@ -392,7 +400,7 @@
                   type="text"
                   required
                   placeholder="Введите новую цену"
-                  class="tabular-nums w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm font-semibold text-white outline-none focus:border-blue-500"
+                  class="tabular-nums w-full rounded-xl border border-white/10 bg-[#121215] px-3.5 py-3 font-semibold text-white outline-none focus:border-blue-500 sm:px-4"
                 />
               </div>
             </div>
@@ -401,15 +409,15 @@
               Цена обновлена.
             </div>
 
-            <button type="submit" class="btn-blue rounded-xl px-5 py-3 text-sm font-bold">
+            <button type="submit" class="btn-blue w-full rounded-xl px-5 py-3 text-sm font-bold sm:w-auto">
               Сохранить цену
             </button>
           </form>
         </div>
 
         <!-- Добавить / удалить услугу -->
-        <div id="admin-panel-manage" class="hidden space-y-6">
-          <form id="add-service-form" class="space-y-4 rounded-2xl border border-white/10 bg-[#09090B] p-5">
+        <div id="admin-panel-manage" class="hidden space-y-5 sm:space-y-6">
+          <form id="add-service-form" class="space-y-4 rounded-2xl border border-white/10 bg-[#09090B] p-4 sm:p-5">
             <h4 class="font-display text-sm font-bold text-white sm:text-base">Новая услуга</h4>
 
             <div class="grid gap-4 sm:grid-cols-2">
@@ -419,7 +427,7 @@
                 </label>
                 <select
                   id="new-service-category"
-                  class="w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white outline-none focus:border-blue-500"
+                  class="w-full rounded-xl border border-white/10 bg-[#121215] px-3.5 py-3 text-white outline-none focus:border-blue-500 sm:px-4"
                 >
                   <option value="to|ТО">ТО</option>
                   <option value="repair|Ремонт">Ремонт</option>
@@ -436,7 +444,7 @@
                   type="text"
                   required
                   placeholder="Например, Замена салонного фильтра"
-                  class="w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+                  class="w-full rounded-xl border border-white/10 bg-[#121215] px-3.5 py-3 text-white placeholder-zinc-500 outline-none focus:border-blue-500 sm:px-4"
                 />
               </div>
             </div>
@@ -451,7 +459,7 @@
                   type="text"
                   required
                   placeholder="Например, 1 ч"
-                  class="tabular-nums w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+                  class="tabular-nums w-full rounded-xl border border-white/10 bg-[#121215] px-3.5 py-3 text-white placeholder-zinc-500 outline-none focus:border-blue-500 sm:px-4"
                 />
               </div>
 
@@ -464,7 +472,7 @@
                   type="text"
                   required
                   placeholder="Например, от 4 500 ₽"
-                  class="tabular-nums w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+                  class="tabular-nums w-full rounded-xl border border-white/10 bg-[#121215] px-3.5 py-3 text-white placeholder-zinc-500 outline-none focus:border-blue-500 sm:px-4"
                 />
               </div>
             </div>
@@ -478,11 +486,11 @@
                 type="text"
                 required
                 placeholder="Что входит в работу..."
-                class="w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white placeholder-zinc-500 outline-none focus:border-blue-500"
+                class="w-full rounded-xl border border-white/10 bg-[#121215] px-3.5 py-3 text-white placeholder-zinc-500 outline-none focus:border-blue-500 sm:px-4"
               />
             </div>
 
-            <button type="submit" class="btn-blue rounded-xl px-5 py-3 text-sm font-bold">
+            <button type="submit" class="btn-blue w-full rounded-xl px-5 py-3 text-sm font-bold sm:w-auto">
               Добавить услугу
             </button>
           </form>
@@ -495,7 +503,7 @@
 
         <!-- Контакты -->
         <div id="admin-panel-contacts" class="hidden">
-          <form id="contacts-update-form" class="space-y-4 rounded-2xl border border-white/10 bg-[#09090B] p-5">
+          <form id="contacts-update-form" class="space-y-4 rounded-2xl border border-white/10 bg-[#09090B] p-4 sm:p-5">
             <h4 class="font-display text-sm font-bold text-white sm:text-base">Данные сервиса</h4>
 
             <div class="grid gap-4 sm:grid-cols-2">
@@ -508,7 +516,7 @@
                   type="text"
                   required
                   placeholder="Название сервиса"
-                  class="w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white outline-none focus:border-blue-500"
+                  class="w-full rounded-xl border border-white/10 bg-[#121215] px-3.5 py-3 text-white outline-none focus:border-blue-500 sm:px-4"
                 />
               </div>
 
@@ -521,7 +529,7 @@
                   type="text"
                   required
                   placeholder="Ваш телефон"
-                  class="tabular-nums w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white outline-none focus:border-blue-500"
+                  class="tabular-nums w-full rounded-xl border border-white/10 bg-[#121215] px-3.5 py-3 text-white outline-none focus:border-blue-500 sm:px-4"
                 />
               </div>
             </div>
@@ -536,7 +544,7 @@
                   type="text"
                   required
                   placeholder="Ваш адрес"
-                  class="w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white outline-none focus:border-blue-500"
+                  class="w-full rounded-xl border border-white/10 bg-[#121215] px-3.5 py-3 text-white outline-none focus:border-blue-500 sm:px-4"
                 />
               </div>
 
@@ -549,7 +557,7 @@
                   type="text"
                   required
                   placeholder="Ваш график работы"
-                  class="w-full rounded-xl border border-white/10 bg-[#121215] px-4 py-3 text-sm text-white outline-none focus:border-blue-500"
+                  class="w-full rounded-xl border border-white/10 bg-[#121215] px-3.5 py-3 text-white outline-none focus:border-blue-500 sm:px-4"
                 />
               </div>
             </div>
@@ -558,7 +566,7 @@
               Контакты сохранены.
             </div>
 
-            <button type="submit" class="btn-blue rounded-xl px-5 py-3 text-sm font-bold">
+            <button type="submit" class="btn-blue w-full rounded-xl px-5 py-3 text-sm font-bold sm:w-auto">
               Сохранить контакты
             </button>
           </form>
@@ -587,8 +595,8 @@
       phone: 'Ваш телефон'
     };
 
-    const STORAGE_KEY = 'apex_store_v3';
-    const CONTACTS_STORAGE_KEY = 'apex_contacts_v1';
+    const STORAGE_KEY = 'apex_store_v5';
+    const CONTACTS_STORAGE_KEY = 'apex_contacts_v3';
     let db = null;
     let fallbackServices = JSON.parse(JSON.stringify(INITIAL_SERVICES));
     let fallbackOrders = [];
@@ -798,7 +806,7 @@
       tabsEl.innerHTML = cats.map((c) => {
         const active = c.id === activeCategoryId;
         return `
-          <button type="button" data-cat="${c.id}" class="cat-tab rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm ${
+          <button type="button" data-cat="${c.id}" class="cat-tab rounded-xl px-3.5 py-2 text-xs font-semibold sm:px-4 sm:text-sm ${
             active ? 'btn-blue' : 'btn-gray'
           }">${c.label}</button>
         `;
@@ -823,16 +831,16 @@
       const current = cats.find((c) => c.id === activeCategoryId) || cats[0];
 
       grid.innerHTML = current.items.map((item) => `
-        <div class="card-dark flex flex-col justify-between rounded-2xl p-5">
+        <div class="card-dark flex flex-col justify-between rounded-2xl p-4 sm:p-5">
           <div>
-            <div class="flex items-center justify-between text-xs text-zinc-400">
+            <div class="flex items-center justify-between gap-2 text-xs text-zinc-400">
               <span class="tabular-nums rounded bg-white/5 px-2 py-0.5">${item.duration}</span>
-              <span class="tabular-nums font-display text-sm font-bold text-white">${item.price}</span>
+              <span class="tabular-nums font-display text-xs font-bold text-white sm:text-sm">${item.price}</span>
             </div>
-            <h3 class="mt-3 text-base font-bold text-white">${item.title}</h3>
+            <h3 class="mt-3 text-sm font-bold text-white sm:text-base">${item.title}</h3>
             <p class="mt-1.5 text-xs leading-relaxed text-zinc-400 sm:text-sm">${item.description}</p>
           </div>
-          <button type="button" data-title="${item.title.replace(/"/g, '&quot;')}" class="pick-service btn-gray mt-5 w-full rounded-xl px-4 py-2.5 text-xs font-semibold">
+          <button type="button" data-title="${item.title.replace(/"/g, '&quot;')}" class="pick-service btn-gray mt-4 w-full rounded-xl px-4 py-2.5 text-xs font-semibold sm:mt-5">
             Выбрать услугу
           </button>
         </div>
@@ -882,11 +890,11 @@
       wrap.innerHTML = DAYS.map((d) => {
         const active = d.offset === selectedDayOffset;
         return `
-          <button type="button" data-offset="${d.offset}" class="day-btn flex flex-col items-center rounded-xl px-2 py-2.5 text-center ${
+          <button type="button" data-offset="${d.offset}" class="day-btn flex flex-col items-center rounded-xl px-1.5 py-2 text-center sm:px-2 sm:py-2.5 ${
             active ? 'btn-blue' : 'btn-gray'
           }">
-            <span class="text-xs font-bold uppercase">${d.short}</span>
-            <span class="tabular-nums mt-0.5 text-[11px] opacity-80">${d.date}</span>
+            <span class="text-[11px] font-bold uppercase sm:text-xs">${d.short}</span>
+            <span class="tabular-nums mt-0.5 text-[10px] opacity-80 sm:text-[11px]">${d.date}</span>
           </button>
         `;
       }).join('');
@@ -910,11 +918,11 @@
       const busy = BUSY_BY_DAY[selectedDayOffset] || [];
       wrap.innerHTML = TIME_SLOTS.map((slot) => {
         if (busy.includes(slot)) {
-          return `<button type="button" disabled class="tabular-nums cursor-not-allowed rounded-xl border border-white/5 bg-white/[0.02] px-3 py-2 text-xs text-zinc-600 line-through">${slot}</button>`;
+          return `<button type="button" disabled class="tabular-nums cursor-not-allowed rounded-xl border border-white/5 bg-white/[0.02] px-2.5 py-2 text-xs text-zinc-600 line-through">${slot}</button>`;
         }
         const active = slot === selectedTimeSlot;
         return `
-          <button type="button" data-slot="${slot}" class="slot-btn tabular-nums rounded-xl px-3 py-2 text-xs font-semibold sm:text-sm ${
+          <button type="button" data-slot="${slot}" class="slot-btn tabular-nums rounded-xl px-2.5 py-2 text-xs font-semibold sm:px-3 sm:text-sm ${
             active ? 'btn-blue' : 'btn-gray'
           }">${slot}</button>
         `;
@@ -958,9 +966,9 @@
       }
 
       box.innerHTML = list.map((o) => `
-        <div class="rounded-xl border border-white/10 bg-[#09090B] p-4">
+        <div class="rounded-xl border border-white/10 bg-[#09090B] p-3.5 sm:p-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5 text-xs">
-            <div class="tabular-nums flex flex-wrap items-center gap-2">
+            <div class="tabular-nums flex flex-wrap items-center gap-1.5 sm:gap-2">
               <span class="rounded bg-blue-600/20 px-2 py-0.5 font-bold text-blue-300">${o.order_code}</span>
               <strong class="text-white">${o.car_model}</strong>
               <span class="rounded bg-zinc-800 px-2 py-0.5 font-bold uppercase text-white">${o.car_plate}</span>
@@ -1035,13 +1043,13 @@
         return;
       }
       box.innerHTML = all.map((s) => `
-        <div class="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/10 bg-[#09090B] px-4 py-3 text-xs">
-          <div>
+        <div class="flex items-center justify-between gap-2.5 rounded-xl border border-white/10 bg-[#09090B] px-3.5 py-2.5 text-xs sm:px-4 sm:py-3">
+          <div class="min-w-0">
             <span class="rounded bg-white/5 px-2 py-0.5 text-zinc-400">${s.category_label}</span>
-            <strong class="ml-2 text-white">${s.title}</strong>
-            <span class="tabular-nums ml-2 text-blue-300">${s.price}</span>
+            <strong class="ml-1.5 text-white">${s.title}</strong>
+            <span class="tabular-nums ml-1.5 text-blue-300">${s.price}</span>
           </div>
-          <button type="button" data-delete-id="${s.id}" class="delete-service-btn btn-gray rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:text-white">
+          <button type="button" data-delete-id="${s.id}" class="delete-service-btn btn-gray shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold text-zinc-200 hover:text-white">
             Удалить
           </button>
         </div>
@@ -1119,12 +1127,12 @@
       };
 
       Object.values(tabs).forEach(({ btn, panel }) => {
-        btn.className = 'btn-gray inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm';
+        btn.className = 'btn-gray inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold sm:px-4 sm:text-sm';
         panel.classList.add('hidden');
       });
 
       const current = tabs[tab] || tabs.orders;
-      current.btn.className = 'btn-blue inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-semibold sm:text-sm';
+      current.btn.className = 'btn-blue inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-semibold sm:gap-2 sm:px-4 sm:text-sm';
       current.panel.classList.remove('hidden');
 
       if (tab === 'orders') renderAdminOrders();
